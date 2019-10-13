@@ -39,3 +39,19 @@ class Even_numbers_system
  }
 }
 ```
+
+### 3. Tying it all together
+Let's write the main function that will publish the Even_number_event.
+```cpp
+int main()
+{
+ Even_number_system even_system;
+ 
+ for(int i=0;i<100;i++)
+     {
+      if(i%2==0)
+         event_bus.Publish(new Even_number_event(i));
+     }
+ return 0;
+}
+```
