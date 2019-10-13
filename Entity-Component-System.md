@@ -28,7 +28,7 @@ Systems are the only part of this pattern that involves behavior. They take all 
 class Move_AI_system: public ECS::System
 {
  public:
- Test()
+ Move_AI_system()
  {
   mask.Add_component<Position>();
   mask.Add_component<Movable>();
@@ -50,17 +50,53 @@ class Move_AI_system: public ECS::System
       }
  }
 };
+
+//Systems should be used as unique_pointers
+std::unique_ptr<ECS::System> move_AI_system;
+```
+### 4. Tying it all together 
+The ECS::Engine class is connecting everything. One ECS::Engine object is already declared in each Application_state so we will use that one.
+#### Example:
+```cpp
+// class Test_state : public Engine::Application_state
+void Test_state::Load()
+{
+ move_AI_system = make_unique<Move_AI_system>();
+ engine->Add_system(std::move(move_AI_system));
+
+ move_player_system = make_unique<Move_player_system>();
+ engine->Add_system(std::move(move_player_system));
+
+ player = engine->Add_entity();
+ player.Add_component(Position(0,0)); 
+ player.Add_component(Movable(0,0));
+
+ for(int i=0;i<10;i++)
+     {
+      enemies[i] = engine->Add_entity();
+      enemies[i].Add_component(Position(50+i*10,50+i*10));
+      enemies[i].Add_component(Movable(1,1));
+      enemies[i].Add_component(AI());
+     }
+
+ //Make sure to initialize all the newly added systems
+ engine->Init();
+}
 ```
 
 ## Extra
 The following objects are implemented in the Engine module and they will most likely never be called by a user.
 
-### 4. Entity manager
+### 5. Entity manager
 It is a collection of Entities. We declare one as following.
 #### Example:
 ```cpp 
-auto entity_manager=make_unique<ECS::Entity_manager>();
+auto entity_manager = make_unique<ECS::Entity_manager>();
 ```
 
-### 5. Engine
+### 6. Engine
 It is the class that connects all the components.
+#### Example:
+```cpp
+std::unique_ptr<ECS::Engine> engine = make_unique<ECS::Engine>(std::move(entity_manager));
+```
