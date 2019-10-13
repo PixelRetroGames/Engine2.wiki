@@ -1,7 +1,7 @@
 # Game Engine
 The main objective of this project is to deliver a set of simplified tools to the developer in order to be more productive when programming games. It should be easy to change the libraries behind the engine (SDL2 at the moment) and easy to port to other OS.
 ## Modules:
-### 1. Entity Component System
+### 1. [Entity Component System](https://github.com/PixelRetroGames/Engine2/wiki/Entity-Component-System)
 This makes the engine data oriented and is a great way for separating data from behaivour.
 
 [Read more on wikipedia](https://en.wikipedia.org/wiki/Entity_component_system)
