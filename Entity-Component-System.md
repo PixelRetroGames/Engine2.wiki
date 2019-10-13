@@ -35,6 +35,7 @@ class Move_AI_system: public ECS::System
   mask.Add_component<AI>();
  }
 
+ //This function is called every frame and **dt** is the last frame's duration
  void Update(int dt)
  {
   for(auto &entity : entities)
@@ -49,6 +50,12 @@ class Move_AI_system: public ECS::System
        pos->y += mov->y_vel;
       }
  }
+ 
+ //This function is also called every frame in the render section of the game loop
+ void Render();
+ 
+ //This function is called when the system is initialized, in the load section of the Application_state
+ void Init();
 };
 
 //Systems should be used as unique_pointers
