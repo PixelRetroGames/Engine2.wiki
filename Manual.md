@@ -10,7 +10,7 @@ The Event Bus pattern is extremely helpful in game development because it ties n
 
 [Read more here](https://medium.com/elixirlabs/event-bus-implementation-s-d2854a9fafd5)
 
-### 3. Logs
+### 3. [Logs](https://github.com/PixelRetroGames/Engine2/wiki/Logs)
 A custom logging library that can work both live and offline. The live version is logging right away with no delay, but it will slow the rest of the program down. The offline version is multithreaded and uses a timer to log with a set delay, the logs not real-time but it has almost 0 impact on the overall complexity.
 
 ### 4. Resource Manager
