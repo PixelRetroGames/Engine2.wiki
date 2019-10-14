@@ -13,7 +13,7 @@ The Event Bus pattern is extremely helpful in game development because it ties n
 ### 3. [Logs](https://github.com/PixelRetroGames/Engine2/wiki/Logs)
 A custom logging library that can work both live and offline. The live version is logging right away with no delay, but it will slow the rest of the program down. The offline version is multithreaded and uses a timer to log with a set delay, the logs not real-time but it has almost 0 impact on the overall complexity.
 
-### 4. Resource Manager
+### 4. [Resource Manager](https://github.com/PixelRetroGames/Engine2/wiki/Resource-Manager)
 This handles all the resource a program might want to utilize as in "read from disk", "use without modifying" and "discard". After the user will set a type of data, its load and destroy functions the resource manager will take care to destroy the data after it is no longer in use.
 
 ### 5. Utility
