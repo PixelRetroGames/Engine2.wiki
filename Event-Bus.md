@@ -50,7 +50,10 @@ int main()
  for(int i=0;i<100;i++)
      {
       if(i%2==0)
-         event_bus.Publish(new Even_number_event(i));
+         {
+          //The Publish function will delete the event after all the subscribers have been notified
+          event_bus.Publish(new Even_number_event(i));
+         }     
      }
  return 0;
 }
