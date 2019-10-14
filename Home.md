@@ -5,7 +5,7 @@ The main objective of this project is to deliver a set of simplified tools to th
 This makes the engine data oriented and is a great way for separating data from behaivour.
 
 [Read more on wikipedia](https://en.wikipedia.org/wiki/Entity_component_system)
-### 2. Event Bus
+### 2. [Event Bus](https://github.com/PixelRetroGames/Engine2/wiki/Event-Bus)
 The Event Bus pattern is extremely helpful in game development because it ties nicely all the events that occur in a game: everything from a keypress to a boss dying and dropping loot.
 
 [Read more here](https://medium.com/elixirlabs/event-bus-implementation-s-d2854a9fafd5)
