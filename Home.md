@@ -21,4 +21,4 @@ This is a header where are implemented the more general functions that are used 
 
 ### 6. Engine
 Yes the Engine is made of Engine.
-This module is hiding most of SDL's functions in wrapper libraries. It deals with keys, multithreading, rendering, window management, SDL submodules.
+This module is hiding most of SDL's functions in wrapper libraries, it also contains the Application and Application_state classes. It deals with keys, multithreading, rendering, window management, SDL submodules.
