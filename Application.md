@@ -27,3 +27,25 @@ int main( int argc, char *args[] )
 }
 ```
 
+### 2. Application State
+An Application State stores all the entities, components and systems from a scene, the Event Bus and the Resource Manager. Application States work like scenes in other game engines. The user will make a new scene by creating a new class derived from the Application State and by overloading the following functions.
+```cpp
+virtual void Load()=0;
+virtual void Clear()=0;
+
+virtual void Pause()=0;
+virtual void Resume()=0;
+
+virtual void Handle_events()=0;
+virtual void Update(int dt)=0;
+virtual void Draw()=0;
+```
+
+From your derived class you can access the following.
+```cpp
+protected:
+std::unique_ptr<ECS::Engine> engine;
+RES_MANAGER::Centralized_resource_manager resource_manager;
+EV_BUS::Event_bus event_bus;
+Application *application;
+```
